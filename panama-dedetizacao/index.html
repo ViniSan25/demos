@@ -224,6 +224,19 @@ footer a:hover{text-decoration:underline}
 .whats-flutuante:hover{transform:scale(1.07)}
 .whats-flutuante svg{width:30px;height:30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* Logo da Panamá como fundo do topo: a logo fica visível em cima e o texto embaixo */
+.hero-cheio{background:#000}
+.hero-fundo{left:0!important;right:0;width:100%!important;object-fit:contain;object-position:center top;background:#000}
+.hero-veu{background:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.92) 100%)!important}
+.hero-cheio{align-items:flex-end}
+.hero-conteudo{padding-top:min(62vw,520px)!important;padding-bottom:64px!important}
+@media (min-width:761px){
+  .hero-fundo{object-fit:cover;object-position:center 45%}
+  .hero-veu{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.15) 70%,transparent 100%)!important}
+  .hero-cheio{align-items:center}
+  .hero-conteudo{padding-top:96px!important;padding-bottom:96px!important}
+}
 </style>
 </head>
 <body>
@@ -433,7 +446,7 @@ const CLIENTE = {
 
   // FOTOS. As que estão aqui são de exemplo (Unsplash).
   // Troque pelos links das fotos reais do cliente. Deixe "" ou [] para esconder.
-  fotoHero: "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1600&q=75",
+  fotoHero: "logo-panama.jpg",
   fotoSobre: "https://images.unsplash.com/photo-1771888703722-ee7ad9143a67?auto=format&fit=crop&w=1000&q=75",
   fotos: [
   ],
