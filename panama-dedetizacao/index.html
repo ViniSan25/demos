@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1600&q=75">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
    CORES E FONTES — troque aqui para combinar com a marca do cliente
@@ -225,18 +225,20 @@ footer a:hover{text-decoration:underline}
 .whats-flutuante svg{width:30px;height:30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 
-/* Logo da Panamá como fundo do topo: a logo fica visível em cima e o texto embaixo */
-.hero-cheio{background:#000}
-.hero-fundo{left:0!important;right:0;width:100%!important;object-fit:contain;object-position:center top;background:#000}
-.hero-veu{background:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.92) 100%)!important}
-.hero-cheio{align-items:flex-end}
-.hero-conteudo{padding-top:min(62vw,520px)!important;padding-bottom:64px!important}
-@media (min-width:761px){
-  .hero-fundo{object-fit:cover;object-position:center 45%}
-  .hero-veu{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.15) 70%,transparent 100%)!important}
-  .hero-cheio{align-items:center}
-  .hero-conteudo{padding-top:96px!important;padding-bottom:96px!important}
-}
+
+/* Panamá: logo redesenhada em vetor, grande e nítida no topo */
+.hero-cheio{background:#05070a;text-align:center;align-items:center}
+.hero-fundo{left:0!important;right:0;width:100%!important;object-fit:cover;object-position:center}
+.hero-veu{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.85) 100%)!important}
+.hero-conteudo{padding-block:56px 64px!important}
+.hero-conteudo > *{margin-inline:auto}
+.pnm-logo{width:min(84vw,440px);margin:0 auto 34px;filter:drop-shadow(0 6px 26px rgba(0,0,0,.6))}
+.pnm-logo svg{display:block;width:100%;height:auto}
+.hero-botoes,.hero-pontos{justify-content:center}
+.hero-cheio h1{font-size:clamp(1.7rem,6vw,2.6rem)}
+.pnm-icone{background:#0b0f14!important}
+.pnm-icone svg{width:26px!important;height:26px!important;stroke:none!important;fill:initial!important}
+@media (min-width:761px){.pnm-logo{width:440px}.hero-conteudo{padding-block:72px 88px!important}}
 </style>
 </head>
 <body>
@@ -256,7 +258,7 @@ footer a:hover{text-decoration:underline}
 <header>
   <div class="container topo">
     <a href="#inicio" class="logo">
-      <span class="logo-icone"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="logo-icone pnm-icone"><svg viewBox="-40 -60 640 430" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pnmCinza2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#9c9c9c"/></linearGradient></defs><path d="M0 310 260 0v155L130 310Z" fill="#fff"/><path d="M300 0v155l130 155h130Z" fill="url(#pnmCinza2)"/></svg></span>
       <span data-campo="nome">Panamá Dedetização</span>
     </a>
     <nav><ul>
@@ -276,7 +278,17 @@ footer a:hover{text-decoration:underline}
   <img class="hero-fundo" id="hero-foto" alt="">
   <div class="hero-veu"></div>
   <div class="container hero-conteudo">
-    <p class="sobretitulo">Dedetização e controle de pragas em <span data-campo="bairro">Franca</span></p>
+    <div class="pnm-logo" role="img" aria-label="Panamá Manutenções e Serviços">
+      <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="pnmCinza" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#9c9c9c"/></linearGradient></defs>
+        <g transform="translate(132 0) scale(.6)"><path d="M0 310 260 0v155L130 310Z" fill="#fff"/><path d="M300 0v155l130 155h130Z" fill="url(#pnmCinza)"/></g>
+        <text x="300" y="300" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs"
+              font-family="Montserrat, Archivo, Arial, sans-serif" font-weight="700" font-size="118" fill="#fff">PANAMÁ</text>
+        <text x="300" y="362" text-anchor="middle" textLength="500" lengthAdjust="spacing"
+              font-family="Montserrat, Inter, Arial, sans-serif" font-weight="400" font-size="31" fill="#e8e8e8">MANUTENÇÕES &amp; SERVIÇOS</text>
+      </svg>
+    </div>
+        <p class="sobretitulo">Dedetização e controle de pragas em <span data-campo="bairro">Franca</span></p>
     <h1>Dedetização, poda e <em>remoção de entulho</em>.</h1>
     <p class="hero-texto">Dedetização, poda de árvores e remoção de entulhos em Franca e região, com orçamento pelo WhatsApp.</p>
     <div class="hero-botoes">
@@ -446,7 +458,7 @@ const CLIENTE = {
 
   // FOTOS. As que estão aqui são de exemplo (Unsplash).
   // Troque pelos links das fotos reais do cliente. Deixe "" ou [] para esconder.
-  fotoHero: "logo-panama.jpg",
+  fotoHero: "fundo-panama.jpg",
   fotoSobre: "https://images.unsplash.com/photo-1771888703722-ee7ad9143a67?auto=format&fit=crop&w=1000&q=75",
   fotos: [
   ],
