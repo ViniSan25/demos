@@ -4,42 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panamá Dedetização | Dedetização e controle de pragas em Franca</title>
-<meta name="description" content="Panamá Dedetização: dedetização e controle de pragas em Franca. Veja endereço, horários e fale pelo WhatsApp.">
+<meta name="description" content="Panamá Dedetização: dedetização, poda de árvores e remoção de entulho em Franca e região. Orçamento pelo WhatsApp.">
 <!-- DEMO: esta linha impede o Google de listar a prévia. REMOVA no site final do cliente. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Panamá Dedetização | Dedetização e controle de pragas em Franca">
-<meta property="og:description" content="Panamá Dedetização: dedetização e controle de pragas em Franca. Veja endereço, horários e fale pelo WhatsApp.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1600&q=75">
+<meta property="og:description" content="Panamá Dedetização: dedetização, poda de árvores e remoção de entulho em Franca e região. Orçamento pelo WhatsApp.">
+<meta property="og:image" content="https://vinisan25.github.io/demos/panama-dedetizacao/arte-panama.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
    CORES E FONTES — troque aqui para combinar com a marca do cliente
    ========================================================== */
 :root{
-  --marca:#1f4a3a;               /* cor principal (escura) */
-  --marca-2:#143327;            /* versão mais escura da principal */
-  --acento:#9fd8a8;             /* cor de detalhe */
-  --acento-texto:#2e7d4f; /* cor de detalhe para textos em fundo claro */
-  --creme:#f3f8f4;               /* fundo suave das seções */
-  --tinta:#14241c;               /* texto */
-  --tinta-2:#56685d;            /* texto secundário */
-  --linha:#d9e8dd;               /* linhas e bordas */
-  --rodape:#0b1a12;
-  --botao:#1f4a3a;               /* fundo do botão principal */
+  --marca:#121417;               /* preto da marca */
+  --marca-2:#08090b;
+  --acento:#c3c7cd;             /* cinza claro do símbolo */
+  --acento-texto:#555b64;
+  --creme:#f4f4f5;
+  --tinta:#121417;
+  --tinta-2:#5b616b;
+  --linha:#e3e4e7;
+  --rodape:#08090b;
+  --botao:#121417;
   --botao-texto:#ffffff;
-  --raio:10px;                 /* cantos dos cartões */
-  --raio-btn:8px;         /* cantos dos botões */
-  --raio-foto:12px;       /* formato da foto do topo */
-  --fonte-titulo:'Archivo',system-ui,sans-serif;
+  --raio:10px;
+  --raio-btn:8px;
+  --raio-foto:12px;
+  --fonte-titulo:'Montserrat',system-ui,sans-serif;
   --fonte-texto:'Inter',system-ui,sans-serif;
   --peso-titulo:700;
-  --espaco-titulo:-.03em;
-  --escala-titulo:1;   /* aumenta títulos de fontes mais estreitas */
-  --em-estilo:normal;           /* palavra destacada do título: italic ou normal */
-  --foco-hero:center;           /* parte da foto do topo que fica visível */
-
+  --espaco-titulo:-.02em;
+  --escala-titulo:1;
+  --em-estilo:normal;
+  --foco-hero:center;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -226,19 +225,28 @@ footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 
 
-/* Panamá: logo redesenhada em vetor, grande e nítida no topo */
-.hero-cheio{background:#05070a;text-align:center;align-items:center}
-.hero-fundo{left:0!important;right:0;width:100%!important;object-fit:cover;object-position:center}
-.hero-veu{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.85) 100%)!important}
-.hero-conteudo{padding-block:56px 64px!important}
-.hero-conteudo > *{margin-inline:auto}
-.pnm-logo{width:min(84vw,440px);margin:0 auto 34px;filter:drop-shadow(0 6px 26px rgba(0,0,0,.6))}
-.pnm-logo svg{display:block;width:100%;height:auto}
-.hero-botoes,.hero-pontos{justify-content:center}
-.hero-cheio h1{font-size:clamp(1.7rem,6vw,2.6rem)}
-.pnm-icone{background:#0b0f14!important}
+/* Panamá v3: arte original do cliente no topo, com a logo redesenhada nítida por cima */
+.pnm-hero{display:block;min-height:0;padding:0;background:#000}
+.pnm-grade{display:grid;grid-template-columns:1fr;padding-bottom:64px}
+.pnm-arte{position:relative;aspect-ratio:555/438;width:calc(100% + 40px);margin-inline:-20px;background:#000}
+.pnm-arte img,.pnm-arte svg{position:absolute;inset:0;width:100%;height:100%}
+.pnm-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 72%,#000 100%);pointer-events:none}
+.pnm-texto{text-align:center;margin-top:4px}
+.pnm-texto > *{margin-inline:auto}
+.pnm-hero h1{font-size:clamp(1.9rem,6.4vw,3.2rem)}
+.pnm-hero .hero-botoes,.pnm-hero .hero-pontos{justify-content:center}
+@media (min-width:900px){
+  .pnm-grade{grid-template-columns:1fr 1.08fr;align-items:center;gap:48px;padding-block:40px}
+  .pnm-arte{order:2;width:100%;margin:0;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+  .pnm-arte::after{display:none}
+  .pnm-texto{order:1;text-align:left;margin:0}
+  .pnm-texto > *{margin-inline:0}
+  .pnm-hero .hero-botoes,.pnm-hero .hero-pontos{justify-content:flex-start}
+}
+.pnm-icone{background:#0b0d10!important}
 .pnm-icone svg{width:26px!important;height:26px!important;stroke:none!important;fill:initial!important}
-@media (min-width:761px){.pnm-logo{width:440px}.hero-conteudo{padding-block:72px 88px!important}}
+.passo h3{margin-bottom:8px}
+.chamada h2 em{color:var(--acento)}
 </style>
 </head>
 <body>
@@ -263,8 +271,8 @@ footer a:hover{text-decoration:underline}
     </a>
     <nav><ul>
       <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#galeria">Fotos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul></nav>
     <a class="btn btn-marca link-whats" href="#"><svg><use href="#whats"/></svg><span>WhatsApp</span></a>
@@ -273,29 +281,28 @@ footer a:hover{text-decoration:underline}
 
 <main>
 <!-- ================= TOPO (foto de fundo) ================= -->
-<section class="hero-cheio" id="inicio">
-  <!-- A foto vem de CLIENTE.fotoHero (no final do arquivo) -->
-  <img class="hero-fundo" id="hero-foto" alt="">
-  <div class="hero-veu"></div>
-  <div class="container hero-conteudo">
-    <div class="pnm-logo" role="img" aria-label="Panamá Manutenções e Serviços">
-      <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="pnmCinza" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#9c9c9c"/></linearGradient></defs>
-        <g transform="translate(132 0) scale(.6)"><path d="M0 310 260 0v155L130 310Z" fill="#fff"/><path d="M300 0v155l130 155h130Z" fill="url(#pnmCinza)"/></g>
-        <text x="300" y="300" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs"
-              font-family="Montserrat, Archivo, Arial, sans-serif" font-weight="700" font-size="118" fill="#fff">PANAMÁ</text>
-        <text x="300" y="362" text-anchor="middle" textLength="500" lengthAdjust="spacing"
-              font-family="Montserrat, Inter, Arial, sans-serif" font-weight="400" font-size="31" fill="#e8e8e8">MANUTENÇÕES &amp; SERVIÇOS</text>
+<section class="hero-cheio pnm-hero" id="inicio">
+  <div class="container pnm-grade">
+    <div class="pnm-arte" role="img" aria-label="Panamá Manutenções e Serviços">
+      <img id="hero-foto" alt="" width="1665" height="1314">
+      <svg viewBox="0 0 555 438" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="translate(216.6 134.5) scale(0.2485)"><path d="M0 310 260 0v155L130 310Z" fill="#fff"/><path d="M300 0v155l130 155h130Z" fill="#fff" fill-opacity=".56"/></g>
+        <text x="286" y="287" text-anchor="middle" textLength="228" lengthAdjust="spacingAndGlyphs"
+              font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="53" fill="#fff">PANAMÁ</text>
+        <text x="287" y="316" text-anchor="middle" textLength="230" lengthAdjust="spacingAndGlyphs"
+              font-family="Montserrat, Arial, sans-serif" font-weight="400" font-size="19.5" fill="#f2f2f2">MANUTENÇÕES &amp; SERVIÇOS</text>
       </svg>
     </div>
-        <p class="sobretitulo">Dedetização e controle de pragas em <span data-campo="bairro">Franca</span></p>
-    <h1>Dedetização, poda e <em>remoção de entulho</em>.</h1>
-    <p class="hero-texto">Dedetização, poda de árvores e remoção de entulhos em Franca e região, com orçamento pelo WhatsApp.</p>
-    <div class="hero-botoes">
-      <a class="btn btn-claro link-whats" href="#"><svg><use href="#whats"/></svg>Pedir orçamento</a>
-      <a class="btn btn-fantasma" href="#servicos">Ver serviços</a>
+    <div class="pnm-texto">
+      <p class="sobretitulo">Dedetização e controle de pragas em <span data-campo="bairro">Franca</span></p>
+      <h1>Dedetização, poda e <em>remoção de entulho</em>.</h1>
+      <p class="hero-texto">Dedetização, poda de árvores e remoção de entulhos em Franca e região, com orçamento rápido pelo WhatsApp.</p>
+      <div class="hero-botoes">
+        <a class="btn btn-claro link-whats" href="#"><svg><use href="#whats"/></svg>Pedir orçamento</a>
+        <a class="btn btn-fantasma" href="#servicos">Ver serviços</a>
+      </div>
+      <ul class="hero-pontos"><li>Casas, comércios e condomínios</li><li>Franca e região</li></ul>
     </div>
-    <ul class="hero-pontos"><li>Orçamento rápido</li><li>Franca e região</li></ul>
   </div>
 </section>
 
@@ -304,8 +311,9 @@ footer a:hover{text-decoration:underline}
   <div class="container numeros">
     <div class="numero so-com-nota"><b><span data-campo="nota"></span></b><span>nota no Google</span></div>
     <div class="numero so-com-nota"><b><span data-campo="avaliacoes"></span></b><span>avaliações</span></div>
-    <div class="numero"><b>Franca</b><span>Franca</span></div>
-    <div class="numero so-com-horario"><b><span data-campo="horario-curto">Orçamento rápido</span></b><span>funcionamento</span></div>
+    <div class="numero"><b>3 serviços</b><span>num só contato</span></div>
+    <div class="numero"><b>Franca</b><span>e região</span></div>
+    <div class="numero"><b>WhatsApp</b><span>orçamento rápido</span></div>
   </div>
 </section>
 
@@ -315,16 +323,32 @@ footer a:hover{text-decoration:underline}
     <div class="cabecalho">
       <div>
         <p class="sobretitulo">Serviços</p>
-        <h2>Sua casa livre de pragas</h2>
+        <h2>Três serviços, um só contato</h2>
       </div>
-      <p class="subtitulo">Atendimento para casas, comércios e condomínios.</p>
+      <p class="subtitulo">Atendimento para casas, comércios e condomínios em Franca e região.</p>
     </div>
     <div class="grade-servicos">
-      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Dedetização</h3><p>Baratas, formigas, cupins, ratos e outras pragas.</p></article>
-      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></svg></div><h3>Poda de árvores</h3><p>Poda e limpeza de árvores em casas e terrenos.</p></article>
-      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg></div><h3>Remoção de entulhos</h3><p>Retirada de entulho de obra e limpeza de terreno.</p></article>
-      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.010M12 6h.010M16 6h.010M8 10h.010M12 10h.010M16 10h.010M8 14h.010M12 14h.010M16 14h.010"/></svg></div><h3>Franca e região</h3><p>Atendimento em Franca/SP.</p></article>
-      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Orçamento rápido</h3><p>Orçamento pelo WhatsApp.</p></article>
+      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2"/></svg></div><h3>Dedetização</h3><p>Combate a baratas, formigas, cupins, ratos e outras pragas em casas, comércios e condomínios.</p></article>
+      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M12 16c-4 0-7-2.5-7-6a5 5 0 0 1 3-4.6 4 4 0 0 1 8 0A5 5 0 0 1 19 10c0 3.5-3 6-7 6z"/></svg></div><h3>Poda de árvores</h3><p>Poda e limpeza de árvores em casas e terrenos, deixando o espaço seguro e organizado.</p></article>
+      <article class="servico"><div class="icone"><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Remoção de entulhos</h3><p>Retirada de entulho de obra e limpeza de terreno, com o valor combinado antes.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section id="como-funciona" class="fundo-creme">
+  <div class="container">
+    <div class="cabecalho">
+      <div>
+        <p class="sobretitulo">Como funciona</p>
+        <h2>Do primeiro contato ao serviço feito</h2>
+      </div>
+      <p class="subtitulo">Tudo combinado pelo WhatsApp, sem complicação.</p>
+    </div>
+    <div class="grade-passos">
+      <div class="passo"><h3>Chame no WhatsApp</h3><p>Conte o que você precisa e, se puder, mande fotos do local.</p></div>
+      <div class="passo"><h3>Receba o orçamento</h3><p>Você recebe o valor e escolhe o melhor dia para o serviço.</p></div>
+      <div class="passo"><h3>Serviço feito</h3><p>A gente vai até o local e faz o serviço combinado.</p></div>
     </div>
   </div>
 </section>
@@ -339,12 +363,12 @@ footer a:hover{text-decoration:underline}
     <div>
       <p class="sobretitulo">Sobre</p>
       <h2>Panamá Dedetização em Franca</h2>
-      <p class="subtitulo">Panamá Dedetização atende Franca e região, com orçamento pelo WhatsApp.</p>
+      <p class="subtitulo">Dedetização, poda de árvores e remoção de entulho em um só lugar, para casas, comércios e condomínios de Franca e região.</p>
       <ul class="lista-check">
-        <li>Franca e região</li>
-        <li>Orçamento pelo WhatsApp</li>
         <li>Dedetização e controle de pragas</li>
-        <li>Orçamento pelo WhatsApp</li>
+        <li>Poda e limpeza de árvores</li>
+        <li>Remoção de entulho e limpeza de terreno</li>
+        <li>Orçamento rápido pelo WhatsApp</li>
       </ul>
       <a class="btn btn-contorno link-whats" href="#">Pedir orçamento</a>
     </div>
@@ -386,8 +410,9 @@ footer a:hover{text-decoration:underline}
       <p class="subtitulo">Não encontrou a sua? Chame no WhatsApp que a gente responde.</p>
     </div>
     <div>
-      <details><summary>Onde vocês ficam?</summary><p>Estamos em Franca. O mapa está logo abaixo.</p></details>
-      <details><summary>Qual é o horário de funcionamento?</summary><p>Orçamento pelo WhatsApp.</p></details>
+      <details><summary>Quais pragas vocês combatem?</summary><p>Baratas, formigas, cupins, ratos e outras pragas. Conte pelo WhatsApp qual é o problema que a gente orienta.</p></details>
+      <details><summary>Atendem em quais cidades?</summary><p>Franca e região. Chame no WhatsApp e informe o bairro ou a cidade.</p></details>
+      <details><summary>Fazem serviço em comércio e condomínio?</summary><p>Sim. Atendemos casas, comércios e condomínios.</p></details>
       <details><summary>Como peço um orçamento?</summary><p>Pelo WhatsApp (16) 99185-0406. É só tocar em qualquer botão desta página.</p></details>
     </div>
   </div>
@@ -399,14 +424,14 @@ footer a:hover{text-decoration:underline}
     <div class="cabecalho">
       <div>
         <p class="sobretitulo">Contato</p>
-        <h2>Venha nos visitar</h2>
+        <h2>Fale com a gente</h2>
       </div>
-      <p class="subtitulo">Estamos esperando você.</p>
+      <p class="subtitulo">Atendimento em Franca e região. Peça seu orçamento pelo WhatsApp.</p>
     </div>
     <div class="contato-grade">
       <div class="info">
-        <div class="info-item"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Endereço</b><span data-campo="endereco">Franca/SP</span></div></div>
-        <div class="info-item so-com-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Horário</b><span data-campo="horario">Orçamento pelo WhatsApp</span></div></div>
+        <div class="info-item"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Área de atendimento</b><span data-campo="endereco">Franca/SP</span></div></div>
+        <div class="info-item so-com-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Orçamento</b><span data-campo="horario">Orçamento pelo WhatsApp</span></div></div>
         <div class="info-item"><svg viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.100 1 .400 1.900.700 2.800a2 2 0 0 1-.500 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.400c.900.300 1.800.600 2.800.700a2 2 0 0 1 1.700 2z"/></svg><div><b>Telefone / WhatsApp</b><span data-campo="telefone">(16) 99185-0406</span></div></div>
         <a class="btn btn-marca link-whats" href="#"><svg><use href="#whats"/></svg>Pedir orçamento</a>
       </div>
@@ -458,8 +483,8 @@ const CLIENTE = {
 
   // FOTOS. As que estão aqui são de exemplo (Unsplash).
   // Troque pelos links das fotos reais do cliente. Deixe "" ou [] para esconder.
-  fotoHero: "fundo-panama.jpg",
-  fotoSobre: "https://images.unsplash.com/photo-1771888703722-ee7ad9143a67?auto=format&fit=crop&w=1000&q=75",
+  fotoHero: "arte-panama.jpg",
+  fotoSobre: "",
   fotos: [
   ],
 
