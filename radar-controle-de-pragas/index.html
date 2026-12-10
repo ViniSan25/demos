@@ -18,16 +18,16 @@
    CORES E FONTES — troque aqui para combinar com a marca do cliente
    ========================================================== */
 :root{
-  --marca:#0e2a47;               /* cor principal (escura) */
-  --marca-2:#081a2e;            /* versão mais escura da principal */
-  --acento:#7fd3c3;             /* cor de detalhe */
-  --acento-texto:#13806f; /* cor de detalhe para textos em fundo claro */
-  --creme:#f2f6f9;               /* fundo suave das seções */
-  --tinta:#0d1b2a;               /* texto */
+  --marca:#2e3192;               /* cor principal (escura) */
+  --marca-2:#1d1f6b;            /* versão mais escura da principal */
+  --acento:#e8dc00;             /* cor de detalhe */
+  --acento-texto:#2e3192; /* cor de detalhe para textos em fundo claro */
+  --creme:#f6f6fb;               /* fundo suave das seções */
+  --tinta:#141633;               /* texto */
   --tinta-2:#52606f;            /* texto secundário */
   --linha:#dce5ec;               /* linhas e bordas */
-  --rodape:#06121f;
-  --botao:#0e2a47;               /* fundo do botão principal */
+  --rodape:#12134a;
+  --botao:#2e3192;               /* fundo do botão principal */
   --botao-texto:#ffffff;
   --raio:10px;                 /* cantos dos cartões */
   --raio-btn:8px;         /* cantos dos botões */
@@ -86,6 +86,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdro
 .topo{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;font-size:calc(1.28rem * var(--escala-titulo));text-decoration:none;color:var(--marca);min-width:0}
 .logo span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo-img{height:46px;width:auto;flex:none}
+.rodape .logo-img{background:#fff;border-radius:8px;padding:4px}
 .logo-icone{width:38px;height:38px;flex:none;border-radius:50%;background:var(--marca);display:grid;place-items:center}
 .logo-icone svg{width:20px;height:20px;stroke:var(--acento);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav ul{display:flex;gap:30px;list-style:none}
@@ -243,7 +245,7 @@ footer a:hover{text-decoration:underline}
 <header>
   <div class="container topo">
     <a href="#inicio" class="logo">
-      <span class="logo-icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span>
+      <img class="logo-img" src="logo-radar.png" alt="Logo Radar" width="56" height="49">
       <span data-campo="nome">Radar Controle de Pragas</span>
     </a>
     <nav><ul>
@@ -417,7 +419,7 @@ footer a:hover{text-decoration:underline}
 <footer>
   <div class="container">
     <div class="rodape">
-      <a href="#inicio" class="logo"><span data-campo="nome">Radar Controle de Pragas</span></a>
+      <a href="#inicio" class="logo"><img class="logo-img" src="logo-radar.png" alt="Logo Radar" width="56" height="49"><span data-campo="nome">Radar Controle de Pragas</span></a>
       <div class="rodape-links">
         <a class="link-insta" href="#" target="_blank" rel="noopener">Instagram</a>
         <a class="link-whats" href="#">WhatsApp</a>
