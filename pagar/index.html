@@ -77,6 +77,19 @@
       : "parcele em até 12x no cartão";
   }
 
+  // Pré-preenche o checkout com ?nome=...&tel=11999998888&email=... (tudo opcional)
+  function cliente() {
+    const c = {};
+    const nome = (q.get("nome") || "").trim().slice(0, 80);
+    const email = (q.get("email") || "").trim().slice(0, 120);
+    let tel = (q.get("tel") || "").replace(/\D/g, "");
+    if (tel && !tel.startsWith("55")) tel = "55" + tel;
+    if (nome) c.name = nome;
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) c.email = email;
+    if (tel.length >= 12) c.phone_number = "+" + tel;
+    return Object.keys(c).length ? { customer: c } : {};
+  }
+
   document.getElementById("pagar")?.addEventListener("click", async () => {
     const btn = document.getElementById("pagar"), erro = document.getElementById("erro");
     btn.disabled = true; btn.textContent = "Abrindo pagamento..."; erro.style.display = "none";
@@ -87,8 +100,8 @@
         body: JSON.stringify({
           handle: HANDLE,
           items: [{ quantity: 1, price: Math.round(valor * 100), description: desc }],
-          assured_installments: SEM_JUROS_ATE,
-          redirect_url: location.origin + location.pathname
+          redirect_url: location.origin + location.pathname,
+          ...cliente()
         })
       });
       const d = await r.json();
