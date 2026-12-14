@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagamento do seu site</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --txt:#1c1f26; --muted:#6b7280; --brand:#1a7f5a; --brand2:#146548; --line:#e5e7eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt);
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { background:var(--card); width:100%; max-width:420px; border-radius:18px; padding:32px 28px;
+          box-shadow:0 10px 30px rgba(0,0,0,.07); }
+  h1 { font-size:1.35rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; font-size:.95rem; }
+  .resumo { border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px; }
+  .linha { display:flex; justify-content:space-between; gap:12px; font-size:.95rem; }
+  .linha + .linha { margin-top:8px; }
+  .total { font-size:1.6rem; font-weight:700; margin:14px 0 2px; }
+  .parc { color:var(--brand); font-weight:600; font-size:.95rem; }
+  button { width:100%; border:0; border-radius:12px; padding:16px; font-size:1.05rem; font-weight:600;
+           background:var(--brand); color:#fff; cursor:pointer; transition:background .15s; }
+  button:hover { background:var(--brand2); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .seguro { display:flex; align-items:center; gap:8px; justify-content:center; color:var(--muted); font-size:.82rem; margin-top:14px; }
+  .erro { color:#b91c1c; font-size:.9rem; margin-top:12px; display:none; }
+  .ok { text-align:center; }
+  .ok .icone { font-size:3rem; }
+  .ok a { color:var(--brand); }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <h1>Pagamento do seu site</h1>
+  <p class="sub">Pague com cartão de crédito em até 12x.</p>
+
+  <div class="resumo">
+    <div class="linha"><span>Serviço</span><strong id="desc">Criação de site</strong></div>
+    <div class="total" id="total">R$ 600,00</div>
+    <div class="parc" id="parc">ou 3x de R$ 200,00 sem juros</div>
+  </div>
+
+  <button id="pagar">Pagar com cartão</button>
+  <p class="erro" id="erro">Não deu pra abrir o pagamento agora. Tente de novo em instantes ou me chame no WhatsApp.</p>
+  <div class="seguro">🔒 Pagamento seguro processado pela InfinitePay</div>
+</main>
+
+<script>
+  // ==== CONFIGURAÇÃO ====
+  // Sua InfiniteTag do app InfinitePay, SEM o "$" do começo.
+  const HANDLE = "vinicius-santiago-montec";
+  const VALOR_PADRAO = 600;      // em reais
+  const SEM_JUROS_ATE = 3;       // até quantas parcelas os juros ficam por sua conta (0 = cliente paga sempre)
+  // ======================
+
+  // A página aceita ?valor=600&desc=Site%20Clinica%20X para cobrar outro valor/descrição.
+  const q = new URLSearchParams(location.search);
+  const valor = Math.max(1, Number((q.get("valor") || VALOR_PADRAO).toString().replace(",", ".")) || VALOR_PADRAO);
+  const desc = (q.get("desc") || "Criação de site").slice(0, 80);
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  // Voltando do checkout depois de pagar
+  if (q.get("receipt_url") || q.get("order_nsu")) {
+    const recibo = q.get("receipt_url");
+    document.getElementById("card").innerHTML =
+      '<div class="ok"><div class="icone">✅</div><h1>Pagamento recebido!</h1>' +
+      '<p class="sub">Obrigado! Já vou dar andamento no seu site.</p>' +
+      (recibo && /^https:\/\//.test(recibo) ? '<p><a href="' + encodeURI(recibo) + '" target="_blank" rel="noopener">Ver comprovante</a></p>' : '') +
+      '</div>';
+  } else {
+    document.getElementById("desc").textContent = desc;
+    document.getElementById("total").textContent = brl(valor);
+    document.getElementById("parc").textContent = SEM_JUROS_ATE > 1
+      ? "ou " + SEM_JUROS_ATE + "x de " + brl(valor / SEM_JUROS_ATE) + " sem juros"
+      : "parcele em até 12x no cartão";
+  }
+
+  document.getElementById("pagar")?.addEventListener("click", async () => {
+    const btn = document.getElementById("pagar"), erro = document.getElementById("erro");
+    btn.disabled = true; btn.textContent = "Abrindo pagamento..."; erro.style.display = "none";
+    try {
+      const r = await fetch("https://api.checkout.infinitepay.io/links", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          handle: HANDLE,
+          items: [{ quantity: 1, price: Math.round(valor * 100), description: desc }],
+          assured_installments: SEM_JUROS_ATE,
+          redirect_url: location.origin + location.pathname
+        })
+      });
+      const d = await r.json();
+      const url = d.url || d.link || d.checkout_url || (d.data && (d.data.url || d.data.link));
+      if (!r.ok || !url) throw new Error(JSON.stringify(d));
+      location.href = url;
+    } catch (e) {
+      console.error(e);
+      erro.style.display = "block";
+      btn.disabled = false; btn.textContent = "Pagar com cartão";
+    }
+  });
+</script>
+</body>
+</html>
