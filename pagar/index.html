@@ -52,13 +52,16 @@
   // Sua InfiniteTag do app InfinitePay, SEM o "$" do começo.
   const HANDLE = "vinicius-santiago-montec";
   const VALOR_PADRAO = 600;      // em reais
-  const SEM_JUROS_ATE = 3;       // até quantas parcelas os juros ficam por sua conta (0 = cliente paga sempre)
+  const SEM_JUROS_PADRAO = 3;       // até quantas parcelas os juros ficam por sua conta (0 = cliente paga sempre)
   // ======================
 
   // A página aceita ?valor=600&desc=Site%20Clinica%20X para cobrar outro valor/descrição.
   const q = new URLSearchParams(location.search);
   const valor = Math.max(1, Number((q.get("valor") || VALOR_PADRAO).toString().replace(",", ".")) || VALOR_PADRAO);
   const desc = (q.get("desc") || "Criação de site").slice(0, 80);
+  // ?parc=4 mostra outro limite sem juros (o limite real é o do painel da InfinitePay); ?parc=1 = à vista
+  const pq = parseInt(q.get("parc"), 10);
+  const SEM_JUROS_ATE = pq >= 1 && pq <= 4 ? pq : SEM_JUROS_PADRAO;
   const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   // Voltando do checkout depois de pagar
@@ -74,7 +77,7 @@
     document.getElementById("total").textContent = brl(valor);
     document.getElementById("parc").textContent = SEM_JUROS_ATE > 1
       ? "ou " + SEM_JUROS_ATE + "x de " + brl(valor / SEM_JUROS_ATE) + " sem juros"
-      : "parcele em até 12x no cartão";
+      : (pq === 1 ? "à vista" : "parcele em até 12x no cartão");
   }
 
   // Pré-preenche o checkout com ?nome=...&tel=11999998888&email=... (tudo opcional)
