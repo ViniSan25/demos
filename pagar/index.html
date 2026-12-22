@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1a7f5a">
-<title>Pagamento do seu site</title>
+<title>Pagamento do seu site | Vinicius Santiago</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pagamento do seu site | Vinicius Santiago">
+<meta property="og:description" content="Confira o valor, o que está incluso e quem recebe antes de pagar. Pix ou cartão, pela InfinitePay.">
 <style>
   :root { --bg:#f4f5f7; --card:#fff; --txt:#1c1f26; --muted:#6b7280; --brand:#1a7f5a; --brand2:#146548; --line:#e5e7eb; }
   * { box-sizing:border-box; }
@@ -16,6 +20,7 @@
   h1 { font-size:1.35rem; margin:0 0 4px; }
   .sub { color:var(--muted); margin:0 0 24px; font-size:.95rem; }
   .resumo { border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px; }
+  [hidden] { display:none !important; }
   .linha { display:flex; justify-content:space-between; gap:12px; font-size:.95rem; }
   .linha + .linha { margin-top:8px; }
   .total { font-size:1.6rem; font-weight:700; margin:14px 0 2px; }
@@ -24,7 +29,15 @@
            background:var(--brand); color:#fff; cursor:pointer; transition:background .15s; }
   button:hover { background:var(--brand2); }
   button:disabled { opacity:.6; cursor:wait; }
-  .seguro { display:flex; align-items:center; gap:8px; justify-content:center; color:var(--muted); font-size:.82rem; margin-top:14px; }
+  .seguro { color:var(--muted); font-size:.88rem; line-height:1.45; text-align:center; margin:14px 0 0; }
+  h2 { font-size:1rem; margin:0 0 8px; }
+  .bloco { border-top:1px solid var(--line); margin-top:22px; padding-top:18px; font-size:.95rem; line-height:1.5; }
+  .bloco p { margin:0 0 8px; }
+  .bloco ul { margin:0; padding-left:20px; }
+  .bloco li + li { margin-top:4px; }
+  .bloco a { color:var(--brand2); font-weight:600; display:inline-block; padding:4px 0; }
+  .linha strong { text-align:right; overflow-wrap:anywhere; }
+  a:focus-visible, button:focus-visible { outline:3px solid #0b57d0; outline-offset:3px; }
   .erro { color:#b91c1c; font-size:.9rem; margin-top:12px; display:none; }
   .ok { text-align:center; }
   .ok .icone { font-size:3rem; }
@@ -33,18 +46,43 @@
 </head>
 <body>
 <main class="card" id="card">
-  <h1>Pagamento do seu site</h1>
-  <p class="sub">Pague com cartão de crédito em até 12x.</p>
+  <h1 id="titulo">Pagamento do seu site</h1>
+  <p class="sub" id="sub">Pague por Pix ou cartão, só depois de aprovar o site.</p>
 
   <div class="resumo">
     <div class="linha"><span>Serviço</span><strong id="desc">Criação de site</strong></div>
+    <div class="linha" id="linhaCliente" hidden><span>Cliente</span><strong id="cliente"></strong></div>
     <div class="total" id="total">R$ 600,00</div>
     <div class="parc" id="parc">ou 3x de R$ 200,00 sem juros</div>
   </div>
 
-  <button id="pagar">Pagar com cartão</button>
-  <p class="erro" id="erro">Não deu pra abrir o pagamento agora. Tente de novo em instantes ou me chame no WhatsApp.</p>
-  <div class="seguro">🔒 Pagamento seguro processado pela InfinitePay</div>
+  <button id="pagar">Ir para o pagamento</button>
+  <p class="erro" id="erro">Não deu pra abrir o pagamento agora. Tente de novo em instantes ou me chame no WhatsApp (18) 97602-1711.</p>
+  <p class="seguro">Você paga na página da InfinitePay. Os dados do cartão não passam por aqui.</p>
+
+  <section class="bloco">
+    <h2>Quem recebe</h2>
+    <p><strong>Vinicius Santiago Montecoco</strong><br>CNPJ 55.329.617/0001-47<br>Panorama-SP</p>
+    <p>Na tela da InfinitePay aparecem este mesmo nome e este CNPJ. Se aparecer outro, não pague e me chame.</p>
+    <p>Na fatura do cartão aparece INFPAY e o meu nome, às vezes abreviado.</p>
+    <a href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" target="_blank" rel="noopener">Conferir o CNPJ na Receita Federal</a>
+  </section>
+
+  <section class="bloco" id="incluso">
+    <h2>O que está combinado</h2>
+    <ul>
+      <li>O site que você aprovou, no ar.</li>
+      <li>Primeiro ano do endereço .com.br incluso. Depois, só a taxa anual dele, uns R$ 40.</li>
+      <li>Sem mensalidade.</li>
+      <li>Trocas simples de foto, texto e serviço inclusas, pelo WhatsApp.</li>
+    </ul>
+  </section>
+
+  <section class="bloco">
+    <h2>Ficou com dúvida?</h2>
+    <p>Fale comigo antes de pagar, na nossa conversa do WhatsApp ou neste número:</p>
+    <a id="zap" href="https://wa.me/5518976021711" target="_blank" rel="noopener">WhatsApp (18) 97602-1711</a>
+  </section>
 </main>
 
 <script>
@@ -68,12 +106,28 @@
   if (q.get("receipt_url") || q.get("order_nsu")) {
     const recibo = q.get("receipt_url");
     document.getElementById("card").innerHTML =
-      '<div class="ok"><div class="icone">✅</div><h1>Pagamento recebido!</h1>' +
-      '<p class="sub">Obrigado! Já vou dar andamento no seu site.</p>' +
+      '<div class="ok"><div class="icone">✅</div><h1>Pagamento enviado</h1>' +
+      '<p class="sub">Obrigado! Vou conferir na InfinitePay e te confirmo pelo WhatsApp.</p>' +
       (recibo && /^https:\/\//.test(recibo) ? '<p><a href="' + encodeURI(recibo) + '" target="_blank" rel="noopener">Ver comprovante</a></p>' : '') +
+      '<p><a href="https://wa.me/5518976021711" target="_blank" rel="noopener">WhatsApp (18) 97602-1711</a></p>' +
       '</div>';
   } else {
     document.getElementById("desc").textContent = desc;
+    const nomeCliente = (q.get("nome") || "").trim().slice(0, 80);
+    if (nomeCliente) {
+      document.getElementById("cliente").textContent = nomeCliente;
+      document.getElementById("linhaCliente").hidden = false;
+    }
+    // A lista do que está combinado só vale para site, não para outros serviços.
+    const ehSite = /^(site|criação de site)/i.test(desc);
+    document.getElementById("incluso").hidden = !ehSite;
+    if (!ehSite) {
+      document.title = "Pagamento | Vinicius Santiago";
+      document.getElementById("titulo").textContent = "Pagamento";
+      document.getElementById("sub").textContent = "Pague por Pix ou cartão, só depois de aprovar o serviço.";
+    }
+    document.getElementById("zap").href = "https://wa.me/5518976021711?text=" +
+      encodeURIComponent("Oi, Vinicius! Tenho uma dúvida sobre o pagamento: " + desc);
     document.getElementById("total").textContent = brl(valor);
     document.getElementById("parc").textContent = SEM_JUROS_ATE > 1
       ? "ou " + SEM_JUROS_ATE + "x de " + brl(valor / SEM_JUROS_ATE) + " sem juros"
@@ -114,8 +168,14 @@
     } catch (e) {
       console.error(e);
       erro.style.display = "block";
-      btn.disabled = false; btn.textContent = "Pagar com cartão";
+      btn.disabled = false; btn.textContent = "Ir para o pagamento";
     }
+  });
+
+  // Quem volta do checkout sem pagar encontra o botão funcionando de novo.
+  window.addEventListener("pageshow", () => {
+    const btn = document.getElementById("pagar");
+    if (btn) { btn.disabled = false; btn.textContent = "Ir para o pagamento"; }
   });
 </script>
 </body>
