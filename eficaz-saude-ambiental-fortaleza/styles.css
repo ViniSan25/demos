@@ -18,7 +18,7 @@ h1 span { display: block; white-space: nowrap; }
 .sub { max-width: 27ch; font-size: var(--text-title); line-height: 1.25; font-weight: 500; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); }
 .homem { position: absolute; z-index: 1; bottom: 3.5%; right: max(3vw, calc((100vw - var(--container)) / 2 + 2rem)); height: min(85%, 47rem); width: auto; }
-.hero .homem { animation: entra 2.5s linear 0.25s backwards, passo 0.5s var(--ease-in-out) 0.25s 5; }
+.hero .homem { animation: entra 2.6s cubic-bezier(0.3, 0.45, 0.45, 1) 0.25s backwards, passo 0.5s var(--ease-in-out) 0.25s 5; }
 @keyframes entra { from { transform: translateX(var(--longe, 38vw)); } }
 @keyframes passo { 50% { translate: 0 -1.6%; rotate: 0.9deg; } }
 
