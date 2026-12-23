@@ -1,0 +1,14 @@
+:root {
+  --color-paper: oklch(88% 0.045 145); --color-ink: oklch(21% 0.035 150); --color-muted: oklch(36% 0.05 150);
+  --color-accent: oklch(88% 0.18 98); --color-accent-2: oklch(94% 0.14 100); --color-accent-ink: oklch(21% 0.035 150); --color-focus: oklch(42% 0.12 245);
+  --color-notice: oklch(21% 0.035 150); --color-notice-ink: oklch(94% 0.03 145);
+  --color-ground: oklch(33% 0.075 150); --color-on-ground: oklch(95% 0.03 145); --color-leaf: oklch(69% 0.12 143);
+  --font-display: "Saira Stencil One", sans-serif; --font-body: "Saira", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.01em;
+  --text-display: clamp(2.2rem, 11.6vw, 5.2rem); --text-display-l: clamp(3rem, min(7.6vw, 16svh), 7.4rem); --text-section: clamp(2rem, 3.6vw + 0.8rem, 4.25rem);
+  --radius-btn: 4px; --radius-field: 4px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
