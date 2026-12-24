@@ -1,0 +1,15 @@
+:root {
+  --color-paper: oklch(99% 0.003 265); --color-ink: oklch(24% 0.08 268); --color-muted: oklch(42% 0.05 268);
+  --color-accent: oklch(43% 0.17 259); --color-accent-2: oklch(35% 0.15 261); --color-accent-ink: oklch(99% 0.003 265); --color-focus: oklch(24% 0.08 268);
+  --color-notice: oklch(24% 0.08 268); --color-notice-ink: oklch(99% 0.003 265);
+  --color-hose: oklch(87% 0.175 94); --color-hose-2: oklch(93% 0.13 96); --color-bag: oklch(60% 0.14 274); --color-bag-dark: oklch(29% 0.09 270);
+  --color-pipe: oklch(78% 0.01 265); --color-dirty: oklch(40% 0.06 65); --color-clean: oklch(76% 0.13 225);
+  --font-display: "Big Shoulders Display", sans-serif; --font-body: "Sofia Sans", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.01em;
+  --text-display: clamp(2.6rem, 14vw, 7rem); --text-display-l: clamp(4rem, min(8.2vw, 20svh), 8.25rem); --text-section: clamp(2.75rem, 5vw + 1rem, 6rem);
+  --radius-btn: 6px; --radius-field: 6px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1600px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
