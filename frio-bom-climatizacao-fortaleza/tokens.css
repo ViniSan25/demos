@@ -1,0 +1,19 @@
+:root {
+  --color-paper: oklch(98.5% 0.004 260); --color-ink: oklch(26% 0.09 268); --color-muted: oklch(42% 0.06 268);
+  --color-accent: oklch(43% 0.2 264); --color-accent-2: oklch(35% 0.17 265); --color-accent-ink: oklch(99% 0.005 260); --color-focus: oklch(26% 0.09 268);
+  --color-notice: oklch(26% 0.09 268); --color-notice-ink: oklch(98% 0.004 260);
+  --color-rosa: oklch(85% 0.075 10); --color-rosa-dobra: oklch(76% 0.1 12); --color-parede: oklch(47% 0.13 14);
+  --color-amarelo: oklch(91% 0.065 92); --color-amarelo-dobra: oklch(82% 0.085 90); --color-veu: oklch(97% 0.012 10);
+  --color-lilas: oklch(86% 0.05 305); --color-lilas-dobra: oklch(77% 0.075 305);
+  --color-marrom: oklch(55% 0.045 35); --color-marrom-dobra: oklch(45% 0.045 35);
+  --color-vidro: oklch(85% 0.03 170); --color-vidro-dobra: oklch(75% 0.04 170);
+  --color-azul-dobra: oklch(22% 0.08 268);
+  --font-display: "Sansita", sans-serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.015em;
+  --text-display: clamp(2.35rem, 11.4vw, 4.75rem); --text-display-l: clamp(2.6rem, min(5.2vw, 12svh), 4.5rem); --text-section: clamp(2.1rem, 3.6vw + 0.8rem, 4.25rem);
+  --radius-btn: 6px; --radius-field: 6px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
