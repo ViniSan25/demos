@@ -7,15 +7,17 @@
   <meta name="description" content="Manutenção e conserto de geladeiras, freezers, refrigeração e ar-condicionado em Vitória de Santo Antão-PE. Atendimento direto por telefone: (81) 98823-3000." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #071426;
-      --card: #0f213b;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg: #050d1a;
+      --surface: #0b182e;
+      --card: #0f213d;
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --accent: #38bdf8;
+      --cyan: #67e8f9;
       --call: #2563eb;
       --call-bright: #3b82f6;
       --gold: #facc15;
@@ -23,122 +25,202 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
       overflow-x: hidden;
     }
-    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 20, 38, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(5, 13, 26, 0.84);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
-    .brand { display: flex; flex-direction: column; }
-    .brand strong { font-size: 1.05rem; letter-spacing: -0.02em; color: #fff; }
-    .brand span { font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid; place-items: center; font-size: 1.15rem;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
+    }
+    .brand-text strong { display: block; font-size: 1.02rem; letter-spacing: -0.02em; color: #fff; line-height: 1.15; }
+    .brand-text span { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
     .nav-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      background: var(--call-bright); color: #fff; font-weight: 700;
-      font-size: 0.86rem; padding: 10px 16px; border-radius: 999px;
-      text-decoration: none; transition: transform .2s ease, background .2s ease;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff; font-weight: 700; font-size: 0.86rem;
+      padding: 10px 18px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .nav-btn:hover { transform: translateY(-1px); background: #60a5fa; }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(59, 130, 246, 0.55); }
 
+    /* Hero with animated aurora & staggered entrance */
     .hero {
-      padding: 40px 0 56px;
-      background: radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.18), transparent 55%);
+      position: relative;
+      padding: 44px 0 64px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #061327 0%, #050d1a 100%);
     }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    .aurora {
+      position: absolute; inset: -30% -20% auto -20%; height: 520px; pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 35%, rgba(37, 99, 235, 0.30), transparent 52%),
+        radial-gradient(circle at 78% 25%, rgba(56, 189, 248, 0.24), transparent 50%),
+        radial-gradient(circle at 52% 75%, rgba(14, 165, 233, 0.16), transparent 55%);
+      filter: blur(24px);
+      animation: auroraDrift 11s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); opacity: 0.85; }
+      100% { transform: translate3d(3%, 4%, 0) scale(1.08); opacity: 1; }
+    }
+
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 30px; align-items: center; }
     @media (min-width: 860px) {
-      .hero { padding: 64px 0 76px; }
-      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 40px; }
+      .hero { padding: 72px 0 84px; }
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 44px; }
     }
+
+    /* Staggered opening animations */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { opacity: 0; animation: heroFadeUp .7s cubic-bezier(.22,1,.36,1) .08s forwards; }
+    .anim-2 { opacity: 0; animation: heroFadeUp .75s cubic-bezier(.22,1,.36,1) .20s forwards; }
+    .anim-3 { opacity: 0; animation: heroFadeUp .75s cubic-bezier(.22,1,.36,1) .34s forwards; }
+    .anim-4 { opacity: 0; animation: heroFadeUp .75s cubic-bezier(.22,1,.36,1) .46s forwards; }
+    .anim-5 { opacity: 0; animation: heroFadeUp .85s cubic-bezier(.22,1,.36,1) .28s forwards; }
+
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(250, 204, 21, 0.12);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fef08a; font-size: 0.84rem; font-weight: 600;
+      color: #fef08a; font-size: 0.84rem; font-weight: 700;
       padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;
     }
     .stars { color: var(--gold); letter-spacing: 1px; }
-    h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
-    .hero p.lead { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 540px; }
+    h1 {
+      font-size: clamp(2rem, 5.2vw, 3.15rem);
+      line-height: 1.09; letter-spacing: -0.03em; margin-bottom: 16px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #38bdf8, #93c5fd, #67e8f9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead { color: var(--muted); font-size: 1.04rem; margin-bottom: 26px; max-width: 540px; }
+
+    /* Shimmer call button */
     .btn-primary {
+      position: relative; overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #2563eb, #0284c7);
       color: #fff; font-weight: 800; font-size: 1.04rem;
-      padding: 16px 26px; border-radius: 14px; text-decoration: none;
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.42);
-      animation: pulseGlow 2.6s infinite;
-      transition: transform .2s ease;
+      padding: 16px 28px; border-radius: 15px; text-decoration: none;
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.45);
+      animation: pulseGlow 2.8s infinite;
+      transition: transform .22s ease;
       width: 100%;
     }
     @media (min-width: 520px) { .btn-primary { width: auto; } }
-    .btn-primary:hover { transform: translateY(-2px); }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
-      50% { box-shadow: 0 14px 40px rgba(59, 130, 246, 0.65); }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.32), transparent);
+      animation: shimmer 3.2s infinite;
     }
-    .sub-note { font-size: 0.85rem; color: #94a3b8; margin-top: 10px; }
+    @keyframes shimmer {
+      0% { left: -120%; }
+      45%, 100% { left: 140%; }
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.01); }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.40); }
+      50% { box-shadow: 0 16px 42px rgba(56, 189, 248, 0.62); }
+    }
+
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .trust-strip strong { display: block; font-size: 0.94rem; color: #fff; }
+    .trust-strip span { font-size: 0.78rem; color: #94a3b8; }
 
     .hero-img-wrap {
-      position: relative; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
     }
-    .hero-img-wrap img { width: 100%; height: 100%; min-height: 240px; max-height: 390px; object-fit: cover; display: block; }
+    .hero-img-wrap img {
+      width: 100%; min-height: 250px; max-height: 410px; object-fit: cover; display: block;
+      animation: kenBurns 16s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
     .hero-caption {
       position: absolute; bottom: 12px; left: 12px; right: 12px;
-      background: rgba(7, 20, 38, 0.86); backdrop-filter: blur(8px);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 14px; font-size: 0.84rem; color: #e2e8f0;
+      background: rgba(5, 13, 26, 0.86); backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px;
+      padding: 12px 16px; font-size: 0.85rem; color: #e2e8f0;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
 
-    section { padding: 52px 0; }
-    .section-title { font-size: clamp(1.45rem, 3.2vw, 2rem); letter-spacing: -0.02em; margin-bottom: 10px; }
-    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 600px; }
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title { font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -0.025em; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 30px; max-width: 600px; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
-      transition: transform .25s ease, border-color .25s ease;
+      background: linear-gradient(160deg, #0f213d, #0b182e);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 18px 36px rgba(2, 132, 199, 0.16);
+    }
     .icon-box {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 46px; height: 46px; border-radius: 13px;
       background: rgba(56, 189, 248, 0.14); color: var(--accent);
-      display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 14px;
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;
     }
     .card h3 { font-size: 1.06rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.92rem; }
 
     .info-box {
-      background: linear-gradient(135deg, #0f213b, #142c4f);
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 28px 24px;
-      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+      background: linear-gradient(135deg, #0f213d, #132d54);
+      border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 22px;
+      padding: 30px 24px;
+      display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center;
     }
-    @media (min-width: 760px) { .info-box { grid-template-columns: 1.2fr 0.8fr; padding: 34px; } }
+    @media (min-width: 760px) { .info-box { grid-template-columns: 1.2fr 0.8fr; padding: 38px; } }
     .info-list { list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 0.95rem; }
     .info-list strong { color: #fff; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     footer { border-top: 1px solid var(--border); padding: 28px 0 84px; color: #94a3b8; font-size: 0.82rem; }
     @media (min-width: 760px) { footer { padding-bottom: 36px; } }
 
     .float-call {
       position: fixed; right: 18px; bottom: 18px; z-index: 60;
-      background: var(--call-bright); color: #fff; font-weight: 800;
-      padding: 13px 20px; border-radius: 999px; text-decoration: none;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.5);
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff; font-weight: 800; padding: 13px 20px;
+      border-radius: 999px; text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.55);
       display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem;
     }
   </style>
@@ -147,8 +229,11 @@
   <header>
     <div class="container nav">
       <div class="brand">
-        <strong>Osmar Refrigeração</strong>
-        <span>Vitória de Santo Antão - PE</span>
+        <div class="brand-icon">❄️</div>
+        <div class="brand-text">
+          <strong>Osmar Refrigeração</strong>
+          <span>Vitória de Santo Antão - PE</span>
+        </div>
       </div>
       <a class="nav-btn" href="tel:+5581988233000">📞 Ligar agora</a>
     </div>
@@ -156,26 +241,33 @@
 
   <main>
     <section class="hero">
+      <div class="aurora"></div>
       <div class="container hero-grid">
         <div>
-          <div class="badge">
+          <div class="badge anim-1">
             <span class="stars">★★★★★</span>
             <span>Nota 5,0 no Google (7 avaliações)</span>
           </div>
-          <h1>Refrigeração e conserto em Vitória de Santo Antão-PE</h1>
-          <p class="lead">
-            Atendimento técnico direto por telefone para manutenção e conserto de geladeiras, freezers, refrigeração e ar-condicionado. Clique abaixo para ligar direto para o Osmar.
+          <h1 class="anim-2">Refrigeração e conserto em <span>Vitória de Santo Antão</span></h1>
+          <p class="lead anim-3">
+            Manutenção e reparo em geladeiras, freezers, refrigeração e ar-condicionado. Sem fila de mensagem: clique abaixo e ligue direto para o Osmar.
           </p>
-          <a class="btn-primary" href="tel:+5581988233000">
-            📞 Ligar agora: (81) 98823-3000
-          </a>
-          <p class="sub-note">Atendimento rápido por ligação direta — sem fila e sem enrolação.</p>
+          <div class="anim-4">
+            <a class="btn-primary" href="tel:+5581988233000">
+              📞 Ligar agora: (81) 98823-3000
+            </a>
+            <div class="trust-strip">
+              <div><strong>5,0 ★ Google</strong><span>Avaliação máxima</span></div>
+              <div><strong>Ligação direta</strong><span>Fale com o Osmar</span></div>
+              <div><strong>Atendimento local</strong><span>Vitória e região</span></div>
+            </div>
+          </div>
         </div>
-        <div class="hero-img-wrap">
+        <div class="hero-img-wrap anim-5">
           <img src="hero.jpg" alt="Atendimento técnico de refrigeração em Vitória de Santo Antão-PE" />
           <div class="hero-caption">
-            <span>Vitória de Santo Antão e região</span>
-            <strong style="color:#38bdf8;">(81) 98823-3000</strong>
+            <span>Vitória de Santo Antão - PE</span>
+            <strong style="color:#67e8f9;">(81) 98823-3000</strong>
           </div>
         </div>
       </div>
@@ -183,35 +275,35 @@
 
     <section id="servicos">
       <div class="container">
-        <h2 class="section-title">Serviços técnicos</h2>
-        <p class="section-sub">Conserto e manutenção com diagnóstico honesto e agendamento direto por telefone.</p>
+        <h2 class="section-title reveal">Serviços técnicos</h2>
+        <p class="section-sub reveal">Conserto e manutenção com diagnóstico honesto e agendamento direto por telefone.</p>
         <div class="grid-3">
-          <article class="card">
+          <article class="card reveal">
             <div class="icon-box">🧊</div>
             <h3>Geladeiras e freezers</h3>
             <p>Manutenção e reparo em refrigeradores domésticos e freezers que não gelam ou apresentam falhas.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="icon-box">❄️</div>
             <h3>Ar-condicionado</h3>
             <p>Instalação, limpeza preventiva, revisão e conserto de aparelhos residenciais e comerciais.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="icon-box">💨</div>
             <h3>Recarga de gás e vazamentos</h3>
             <p>Verificação de pressão, correção de vazamentos e recarga de gás refrigerante.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="icon-box">🛠️</div>
             <h3>Troca de peças e reparos</h3>
             <p>Diagnóstico elétrico e mecânico para restaurar o funcionamento do equipamento.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="icon-box">🏢</div>
             <h3>Refrigeração comercial</h3>
             <p>Suporte técnico para equipamentos de refrigeração do seu comércio em Vitória.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="icon-box">📞</div>
             <h3>Atendimento por ligação</h3>
             <p>Ligue direto para combinar o melhor horário e resolver seu problema com agilidade.</p>
@@ -222,7 +314,7 @@
 
     <section id="contato">
       <div class="container">
-        <div class="info-box">
+        <div class="info-box reveal">
           <div>
             <h2 class="section-title" style="margin-bottom:14px;">Fale direto com o Osmar</h2>
             <ul class="info-list">
@@ -250,5 +342,12 @@
   </footer>
 
   <a class="float-call" href="tel:+5581988233000">📞 Ligar agora</a>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+  </script>
 </body>
 </html>
