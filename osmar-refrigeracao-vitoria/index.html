@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osmar Refrigeração — Vitória de Santo Antão-PE | Ligue Agora</title>
+  <meta name="description" content="Manutenção e conserto de geladeiras, freezers, refrigeração e ar-condicionado em Vitória de Santo Antão-PE. Atendimento direto por telefone: (81) 98823-3000." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071426;
+      --card: #0f213b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --call: #2563eb;
+      --call-bright: #3b82f6;
+      --gold: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 20, 38, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 1.05rem; letter-spacing: -0.02em; color: #fff; }
+    .brand span { font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--call-bright); color: #fff; font-weight: 700;
+      font-size: 0.86rem; padding: 10px 16px; border-radius: 999px;
+      text-decoration: none; transition: transform .2s ease, background .2s ease;
+    }
+    .nav-btn:hover { transform: translateY(-1px); background: #60a5fa; }
+
+    .hero {
+      padding: 40px 0 56px;
+      background: radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.18), transparent 55%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 860px) {
+      .hero { padding: 64px 0 76px; }
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 40px; }
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef08a; font-size: 0.84rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p.lead { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 540px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff; font-weight: 800; font-size: 1.04rem;
+      padding: 16px 26px; border-radius: 14px; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.42);
+      animation: pulseGlow 2.6s infinite;
+      transition: transform .2s ease;
+      width: 100%;
+    }
+    @media (min-width: 520px) { .btn-primary { width: auto; } }
+    .btn-primary:hover { transform: translateY(-2px); }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
+      50% { box-shadow: 0 14px 40px rgba(59, 130, 246, 0.65); }
+    }
+    .sub-note { font-size: 0.85rem; color: #94a3b8; margin-top: 10px; }
+
+    .hero-img-wrap {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; min-height: 240px; max-height: 390px; object-fit: cover; display: block; }
+    .hero-caption {
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      background: rgba(7, 20, 38, 0.86); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.84rem; color: #e2e8f0;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    section { padding: 52px 0; }
+    .section-title { font-size: clamp(1.45rem, 3.2vw, 2rem); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 600px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    .info-box {
+      background: linear-gradient(135deg, #0f213b, #142c4f);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px 24px;
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 760px) { .info-box { grid-template-columns: 1.2fr 0.8fr; padding: 34px; } }
+    .info-list { list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 0.95rem; }
+    .info-list strong { color: #fff; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0 84px; color: #94a3b8; font-size: 0.82rem; }
+    @media (min-width: 760px) { footer { padding-bottom: 36px; } }
+
+    .float-call {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      background: var(--call-bright); color: #fff; font-weight: 800;
+      padding: 13px 20px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.5);
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <strong>Osmar Refrigeração</strong>
+        <span>Vitória de Santo Antão - PE</span>
+      </div>
+      <a class="nav-btn" href="tel:+5581988233000">📞 Ligar agora</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="stars">★★★★★</span>
+            <span>Nota 5,0 no Google (7 avaliações)</span>
+          </div>
+          <h1>Refrigeração e conserto em Vitória de Santo Antão-PE</h1>
+          <p class="lead">
+            Atendimento técnico direto por telefone para manutenção e conserto de geladeiras, freezers, refrigeração e ar-condicionado. Clique abaixo para ligar direto para o Osmar.
+          </p>
+          <a class="btn-primary" href="tel:+5581988233000">
+            📞 Ligar agora: (81) 98823-3000
+          </a>
+          <p class="sub-note">Atendimento rápido por ligação direta — sem fila e sem enrolação.</p>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="hero.jpg" alt="Atendimento técnico de refrigeração em Vitória de Santo Antão-PE" />
+          <div class="hero-caption">
+            <span>Vitória de Santo Antão e região</span>
+            <strong style="color:#38bdf8;">(81) 98823-3000</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <h2 class="section-title">Serviços técnicos</h2>
+        <p class="section-sub">Conserto e manutenção com diagnóstico honesto e agendamento direto por telefone.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">🧊</div>
+            <h3>Geladeiras e freezers</h3>
+            <p>Manutenção e reparo em refrigeradores domésticos e freezers que não gelam ou apresentam falhas.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">❄️</div>
+            <h3>Ar-condicionado</h3>
+            <p>Instalação, limpeza preventiva, revisão e conserto de aparelhos residenciais e comerciais.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">💨</div>
+            <h3>Recarga de gás e vazamentos</h3>
+            <p>Verificação de pressão, correção de vazamentos e recarga de gás refrigerante.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🛠️</div>
+            <h3>Troca de peças e reparos</h3>
+            <p>Diagnóstico elétrico e mecânico para restaurar o funcionamento do equipamento.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🏢</div>
+            <h3>Refrigeração comercial</h3>
+            <p>Suporte técnico para equipamentos de refrigeração do seu comércio em Vitória.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">📞</div>
+            <h3>Atendimento por ligação</h3>
+            <p>Ligue direto para combinar o melhor horário e resolver seu problema com agilidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="info-box">
+          <div>
+            <h2 class="section-title" style="margin-bottom:14px;">Fale direto com o Osmar</h2>
+            <ul class="info-list">
+              <li><strong>Empresa:</strong> Osmar Refrigeração</li>
+              <li><strong>Cidade:</strong> Vitória de Santo Antão - PE</li>
+              <li><strong>Telefone (ligação direta):</strong> (81) 98823-3000</li>
+              <li><strong>Avaliação no Google:</strong> 5,0 ★ (7 avaliações)</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn-primary" style="width:100%;" href="tel:+5581988233000">
+              📞 Ligar agora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Osmar Refrigeração — Vitória de Santo Antão-PE • (81) 98823-3000</p>
+      <p style="margin-top:6px; opacity:.8;">Imagem de capa meramente ilustrativa — pode ser substituída por fotos reais da empresa.</p>
+    </div>
+  </footer>
+
+  <a class="float-call" href="tel:+5581988233000">📞 Ligar agora</a>
+</body>
+</html>
