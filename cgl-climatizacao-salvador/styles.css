@@ -1,0 +1,117 @@
+@import url("./tokens.css");
+@import url("./base.css");
+
+h1, h2, h3, .fone { font-variation-settings: "FLAR" 100, "VOLM" 60; font-weight: 800; letter-spacing: var(--tracking-display); line-height: 1; }
+.moldes { position: absolute; }
+.verde { fill: var(--color-verde); } .azul { fill: var(--color-azul); } .rosa { fill: var(--color-rosa); }
+.vento path, .sopro path { stroke: var(--color-paper); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+
+.hero { display: grid; padding: 0 var(--borda) var(--space-2xl); }
+.logo { width: 116px; margin-block: var(--space-sm); }
+.cena { position: relative; margin-inline: calc(-1 * var(--borda)); }
+.cena img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.depois { position: absolute; inset: 0; height: 100%; animation: chega 1.6s var(--ease-in-out) 0.7s backwards, fecha 0.5s var(--ease-in-out) 2.3s; }
+.vento { position: absolute; inset: 0; clip-path: inset(0 0 -40px 0); pointer-events: none; }
+.vento svg { position: absolute; left: 3%; bottom: -10%; width: 94%; height: 34%; overflow: visible; transform-origin: 50% 28%; animation: desce 1.6s var(--ease-in-out) 0.7s backwards; }
+.vento .azul, .vento .rosa { transform-box: fill-box; animation: segue 2.1s var(--ease-out) 0.9s backwards; }
+@keyframes chega { from { clip-path: polygon(0% -70%, 100% -70%, 100% -48%, 72% -46%, 48% -39%, 24% -35%, 0% -39%); } to { clip-path: polygon(0% -70%, 100% -70%, 100% 79%, 72% 81%, 48% 88%, 24% 92%, 0% 88%); } }
+@keyframes fecha { from { clip-path: polygon(0% -70%, 100% -70%, 100% 79%, 72% 81%, 48% 88%, 24% 92%, 0% 88%); } to { clip-path: polygon(0% -70%, 100% -70%, 100% 103%, 72% 105%, 48% 112%, 24% 116%, 0% 112%); } }
+@keyframes desce { from { transform: translateY(-373.5%) scale(1.3, 1.7); } }
+@keyframes segue { from { transform: translateX(-45%); } }
+.fala { padding-top: 48px; }
+.junto { white-space: nowrap; }
+h1 { font-size: var(--text-display); line-height: 0.96; }
+.lead { margin-block: var(--space-sm) var(--space-md); font-size: var(--text-lead); }
+
+.faixa { position: relative; display: grid; gap: var(--space-lg); padding: var(--section-gap) var(--borda); color: var(--color-accent-ink); }
+.faixa h2, .pedido h2, .fim h2 { font-size: var(--text-section); }
+.faixa h2 + p { margin-top: var(--space-md); font-size: var(--text-lead); }
+.faixa :focus-visible { outline-color: currentColor; }
+.instala { background: var(--color-verde); } .cuida { background: var(--color-azul); } .conserta { background: var(--color-rosa); }
+.foto { position: relative; }
+.lamina { position: absolute; left: 0; bottom: -4%; width: 100%; height: 26%; fill: currentColor; pointer-events: none; }
+.instala .lamina { color: var(--color-verde); } .cuida .lamina { color: var(--color-azul); } .conserta .lamina { color: var(--color-rosa); }
+.obra { margin-inline: calc(-1 * var(--borda)); }
+.obra img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.obra figcaption { padding: var(--space-lg) var(--borda) 0; }
+.par { display: flex; gap: var(--space-sm); }
+.par img { min-width: 0; width: 0; flex: 1.3333 1 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.par img + img { flex-grow: 0.75; aspect-ratio: 3 / 4; }
+.cuida h3 { margin-top: var(--space-xl); font-size: var(--text-title); }
+.cuida h3 + p { margin-top: var(--space-xs); }
+.fileira img, .aberto img { width: 100%; }
+.conserta .texto { order: -1; }
+.bomba { position: relative; width: 62%; justify-self: end; margin-top: calc(-1 * var(--space-3xl)); border: 6px solid var(--color-rosa); }
+
+.pedido { padding: var(--section-gap) var(--borda); }
+.pedido form { display: grid; gap: var(--space-lg); }
+.pedido legend { padding: 0; margin-bottom: var(--space-md); }
+.ventos { position: relative; }
+.ventos label { position: relative; display: grid; place-items: center; height: 84px; margin-top: calc(-1 * var(--space-xs)); color: var(--cor); font-size: 1.375rem; font-weight: 800; transition: transform var(--dur-long) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.ventos .l1 { --cor: var(--color-verde); --claro: var(--color-verde-claro); width: 92%; margin-top: 0; }
+.ventos .l2 { --cor: var(--color-azul); --claro: var(--color-azul-claro); width: 92%; margin-left: 4%; }
+.ventos .l3 { --cor: var(--color-rosa); --claro: var(--color-rosa-claro); width: 92%; margin-left: 8%; }
+.ventos svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--claro); }
+.ventos .cheia { fill: var(--cor); clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-long) var(--ease-in-out); }
+.ventos .l3 span { color: var(--color-accent-2); }
+.ventos span { position: relative; padding-inline: var(--space-xs); line-height: 1.15; rotate: -6deg; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out) var(--dur-short); }
+.ventos label:hover { transform: translateX(6px); }
+.ventos label:active { transform: translateX(10px); }
+.ventos input:checked + label .cheia { clip-path: inset(0 0 0 0); }
+.ventos input:checked + label span { background: var(--cor); color: var(--color-accent-ink); }
+.onde { display: flex; flex-wrap: wrap; }
+.onde legend, .rotulo { font-weight: 700; }
+.pedido .onde legend { margin-bottom: var(--space-xs); }
+.onde label { flex: 1; display: grid; place-items: center; min-height: 52px; border: 2px solid var(--color-ink); font-weight: 700; transition: background-color var(--dur-short) var(--ease-out); }
+.onde label + input + label { border-left: 0; }
+.onde label:hover { background: var(--color-azul-claro); }
+.onde label:active { background: var(--color-ciano); }
+.onde input:checked + label { background: var(--color-ink); color: var(--color-paper); }
+.rotulo { display: block; margin: var(--space-lg) 0 var(--space-xs); }
+.recado .btn { width: 100%; margin-top: var(--space-md); }
+
+footer { position: relative; overflow: clip; padding: var(--section-gap) var(--borda) var(--space-xl); background: var(--color-ciano); }
+.fone { margin-block: var(--space-lg); font-size: clamp(2.3rem, 11.4vw, 7.5rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fim { display: flex; flex-direction: column; align-items: flex-start; }
+.fim .btn { background: var(--color-ink); color: var(--color-paper); }
+.fim .btn:hover { background: var(--color-azul); }
+.fim .link { margin-top: var(--space-xs); }
+.sopro { width: 100%; height: clamp(130px, 22vw, 300px); margin-top: var(--space-md); overflow: visible; }
+.sopro path { stroke: var(--color-ciano); }
+
+@media (max-width: 22rem) { .cena img { aspect-ratio: 3 / 2; } .fala { padding-top: var(--space-xl); } }
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  .cena img { aspect-ratio: 16 / 9; }
+  .logo { width: 170px; }
+  .vento { clip-path: inset(0 0 -64px 0); }
+  .fala { padding-top: 88px; }
+  .conserta { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; }
+  .conserta .texto { grid-column: 1 / -1; }
+  .bomba { width: 100%; border: 0; margin: 0; }
+  .recado .btn { width: auto; }
+}
+@media (min-width: 60.01rem) {
+  .hero { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap-columns); padding-bottom: var(--space-3xl); }
+  .logo { width: 190px; margin-block: var(--space-xl) 0; }
+  .cena { grid-area: 1 / 2 / 3 / 3; margin-left: 0; }
+  .cena img { aspect-ratio: auto; height: clamp(480px, calc(100svh - 150px), 900px); }
+  .vento { clip-path: inset(0 0 -80px -40px); }
+  .vento svg { left: -5%; width: 97%; }
+  .fala { padding-block: var(--space-xl); align-self: center; }
+  h1 { font-size: var(--text-display-l); }
+  .lead { margin-block: var(--space-md) var(--space-lg); }
+  .faixa { column-gap: var(--space-2xl); }
+  .instala { grid-template: auto 1fr / minmax(0, 7fr) minmax(0, 5fr); row-gap: var(--space-xl); }
+  .obra { grid-area: 1 / 1 / 3 / 2; margin-right: 0; }
+  .par { align-self: end; align-items: flex-end; }
+  .cuida { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; }
+  .fileira { margin-right: calc(-1 * var(--borda)); }
+  .fileira img { aspect-ratio: 5 / 4; object-fit: cover; }
+  .conserta { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); align-items: end; column-gap: var(--gap-columns); }
+  .conserta .texto { order: 0; align-self: start; }
+  .bomba { width: 100%; margin: 0; border: 0; }
+  .pedido form { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+  .ventos label { height: 116px; margin-top: calc(-1 * var(--space-md)); font-size: 1.875rem; }
+  .ventos span { rotate: -4deg; }
+  .pedido legend { margin-bottom: var(--space-lg); }
+}
