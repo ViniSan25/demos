@@ -1,0 +1,14 @@
+:root {
+  --color-paper: oklch(98.5% 0.006 235); --color-ink: oklch(22% 0.075 262); --color-muted: oklch(42% 0.07 258);
+  --color-accent: oklch(22% 0.075 262); --color-accent-2: oklch(32% 0.11 262); --color-accent-ink: oklch(98.5% 0.006 235); --color-focus: oklch(22% 0.075 262);
+  --color-notice: oklch(22% 0.075 262); --color-notice-ink: oklch(98.5% 0.006 235);
+  --color-claro: oklch(80% 0.115 228); --color-vivo: oklch(49% 0.205 260); --color-gelo: oklch(92% 0.035 232); --color-lado: oklch(70% 0.07 240);
+  --font-display: "Kanit", sans-serif; --font-body: "Barlow", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.02em;
+  --text-display: clamp(2.2rem, 11.6vw, 4.6rem); --text-display-l: clamp(3rem, 5.3vw, 5.4rem); --text-section: clamp(2.3rem, 4vw + 1rem, 4.5rem); --text-verbo: clamp(3.6rem, 9.5vw, 8.5rem);
+  --radius-btn: 999px; --radius-field: 18px; --radius-corpo: 44px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
