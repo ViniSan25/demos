@@ -52,7 +52,7 @@ h1, h2 { letter-spacing: var(--tracking-display); line-height: 1.1; }
 .rot { display: block; padding: 0; margin: var(--space-md) 0 var(--space-xs); font-weight: 700; }
 .ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
 .ops.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ops label { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 2px solid var(--color-chumbo); border-radius: var(--radius-btn); font-weight: 700; line-height: 1.1; transition: background-color var(--dur-short) var(--ease-out); }
+.ops label { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 2px solid var(--color-chumbo); border-radius: var(--radius-btn); font-weight: 700; line-height: 1.1; text-align: center; transition: background-color var(--dur-short) var(--ease-out); }
 .ops label:hover { border-color: var(--color-paper); }
 .ops label:active { background: var(--color-chumbo); }
 .ops .opt:checked + label { background: var(--color-cera); border-color: var(--color-cera); color: var(--color-ink); }
