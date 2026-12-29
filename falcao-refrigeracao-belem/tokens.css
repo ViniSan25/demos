@@ -1,0 +1,14 @@
+:root {
+  --color-paper: oklch(99% 0.003 250); --color-ink: oklch(23% 0.025 255); --color-muted: oklch(44% 0.025 255);
+  --color-accent: oklch(53% 0.21 27); --color-accent-2: oklch(46% 0.19 27); --color-accent-ink: oklch(99% 0.003 250); --color-focus: oklch(23% 0.025 255);
+  --color-notice: oklch(23% 0.025 255); --color-notice-ink: oklch(99% 0.003 250);
+  --color-chumbo: oklch(50% 0.03 250); --color-pluma: oklch(88% 0.018 245); --color-cera: oklch(84% 0.17 88);
+  --font-display: "Dela Gothic One", sans-serif; --font-body: "Red Hat Text", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.02em;
+  --text-display: clamp(2.5rem, 13.6vw, 5rem); --text-display-l: clamp(3rem, min(5.6vw, 11svh), 6rem); --text-section: clamp(1.85rem, 2.6vw + 1rem, 3.6rem);
+  --radius-btn: 4px; --radius-field: 4px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
