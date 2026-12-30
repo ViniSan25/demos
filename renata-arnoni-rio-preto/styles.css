@@ -29,30 +29,32 @@ h2 { font-size: var(--text-section); }
 .ligar { padding-block: var(--section-gap); display: grid; gap: var(--space-xl); }
 .ligar h2 { font-size: var(--text-display-l); }
 .ligar form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
-.disco { --d: min(82vw, 34rem); --r: calc(var(--d) * 0.138); position: relative; width: var(--d); height: var(--d); border-radius: 50%; background: var(--color-paper-2); }
-.furo { position: absolute; width: 29%; height: 29%; margin: -14.5% 0 0 -14.5%; border-radius: 50%; display: grid; place-items: center; background: var(--color-paper); font-weight: 700; font-size: clamp(1rem, 4.2vw, 1.5rem); letter-spacing: -0.02em; transition: background-color var(--dur-short) var(--ease-out); }
+.disco { --d: min(82vw, 34rem); --r: calc(var(--d) * 0.128); position: relative; width: var(--d); height: var(--d); border-radius: 50%; background: var(--color-paper-2); }
+.furo { position: absolute; width: 27%; height: 27%; margin: -13.5% 0 0 -13.5%; border-radius: 50%; display: grid; place-items: center; background: var(--color-paper); font-weight: 700; font-size: clamp(0.9375rem, 3.9vw, 1.375rem); letter-spacing: -0.02em; transition: background-color var(--dur-short) var(--ease-out); }
 .furo:hover { background: var(--color-paper-2); }
 .furo:active { background: var(--color-metal); }
 input.opt:checked + .furo { background: var(--color-ink); color: var(--color-paper); }
 input.opt:focus-visible + .furo { outline-offset: -12px; }
 input.opt:checked:focus-visible + .furo { outline-color: var(--color-paper); }
-.furo-rosto { left: 78.6%; top: 33.5%; } .furo-corpo { left: 50%; top: 17%; } .furo-pele { left: 21.4%; top: 33.5%; } .furo-celulite { left: 21.4%; top: 66.5%; } .furo-endolaser { left: 50%; top: 83%; }
+.furo-rosto { left: 80.7%; top: 37.9%; } .furo-corpo { left: 59.7%; top: 18.5%; } .furo-gluteo { left: 31.4%; top: 22.7%; } .furo-pele { left: 17.1%; top: 47.5%; } .furo-celulite { left: 27.6%; top: 74.2%; } .furo-endolaser { left: 54.9%; top: 82.6%; }
 .roda { position: absolute; inset: 0; border-radius: 50%; background: var(--color-accent); pointer-events: none;
   --f: transparent 97%, black;
-  mask: radial-gradient(circle var(--r) at 78.6% 33.5%, var(--f)), radial-gradient(circle var(--r) at 50% 17%, var(--f)), radial-gradient(circle var(--r) at 21.4% 33.5%, var(--f)), radial-gradient(circle var(--r) at 21.4% 66.5%, var(--f)), radial-gradient(circle var(--r) at 50% 83%, var(--f));
+  mask: radial-gradient(circle var(--r) at 80.7% 37.9%, var(--f)), radial-gradient(circle var(--r) at 59.7% 18.5%, var(--f)), radial-gradient(circle var(--r) at 31.4% 22.7%, var(--f)), radial-gradient(circle var(--r) at 17.1% 47.5%, var(--f)), radial-gradient(circle var(--r) at 27.6% 74.2%, var(--f)), radial-gradient(circle var(--r) at 54.9% 82.6%, var(--f));
   mask-composite: intersect; }
 .centro { position: absolute; inset: 33%; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--color-ink); color: var(--color-paper); font-weight: 600; font-size: clamp(1rem, 4.4vw, 1.625rem); line-height: 1.12; pointer-events: none; }
 .trava { position: absolute; left: 76%; top: 63.5%; width: 25%; height: 4.5%; border-radius: var(--radius-field); background: var(--color-metal); transform: rotate(30deg); pointer-events: none; }
-.disco:has(#rosto:checked) .roda { animation: d1 0.7s var(--ease-in-out); }
-.disco:has(#corpo:checked) .roda { animation: d2 0.85s var(--ease-in-out); }
-.disco:has(#pele:checked) .roda { animation: d3 1s var(--ease-in-out); }
-.disco:has(#celulite:checked) .roda { animation: d4 1.15s var(--ease-in-out); }
-.disco:has(#endolaser:checked) .roda { animation: d5 1.3s var(--ease-in-out); }
-@keyframes d1 { 45% { transform: rotate(60deg); } }
-@keyframes d2 { 45% { transform: rotate(120deg); } }
-@keyframes d3 { 45% { transform: rotate(180deg); } }
-@keyframes d4 { 45% { transform: rotate(240deg); } }
-@keyframes d5 { 45% { transform: rotate(300deg); } }
+.disco:has(#rosto:checked) .roda { animation: d1 0.70s var(--ease-in-out); }
+.disco:has(#corpo:checked) .roda { animation: d2 0.83s var(--ease-in-out); }
+.disco:has(#gluteo:checked) .roda { animation: d3 0.96s var(--ease-in-out); }
+.disco:has(#pele:checked) .roda { animation: d4 1.09s var(--ease-in-out); }
+.disco:has(#celulite:checked) .roda { animation: d5 1.22s var(--ease-in-out); }
+.disco:has(#endolaser:checked) .roda { animation: d6 1.35s var(--ease-in-out); }
+@keyframes d1 { 45% { transform: rotate(51deg); } }
+@keyframes d2 { 45% { transform: rotate(103deg); } }
+@keyframes d3 { 45% { transform: rotate(154deg); } }
+@keyframes d4 { 45% { transform: rotate(206deg); } }
+@keyframes d5 { 45% { transform: rotate(257deg); } }
+@keyframes d6 { 45% { transform: rotate(309deg); } }
 .recado { display: grid; gap: var(--space-sm); justify-items: start; }
 .recado label { font-weight: 600; }
 .recado .msg { font-size: var(--text-lead); }
