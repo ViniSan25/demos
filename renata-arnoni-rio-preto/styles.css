@@ -66,8 +66,8 @@ input.opt:checked:focus-visible + .furo { outline-color: var(--color-paper); }
 .criterio footer { font-size: var(--text-lead); font-weight: 600; }
 .criterio img { width: calc(100% - var(--bleed)); max-width: none; height: 100%; object-fit: cover; object-position: 60% 50%; }
 
-.servicos { padding-block: var(--section-gap); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
-.servicos ul { list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.servicos { padding-block: var(--section-gap); }
+.servicos ul { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2xl); }
 .servicos li { border-top: 2px solid var(--color-ink); }
 .servicos li a { display: flex; align-items: center; min-height: 4.5rem; padding-block: var(--space-xs); font-size: var(--text-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
 .servicos li a:hover { color: var(--color-accent); }
@@ -102,15 +102,14 @@ input.opt:checked:focus-visible + .furo { outline-color: var(--color-paper); }
   .acao { padding-bottom: 0; }
   .frase { max-width: none; font-size: var(--text-md); }
   .ligar { gap: var(--space-lg); }
-  .ligar form, .criterio .container, .servicos, .falas .container, .lugar { grid-template-columns: minmax(0, 1fr); }
+  .ligar form, .criterio .container, .servicos ul, .falas .container, .lugar { grid-template-columns: minmax(0, 1fr); }
   .ligar form { gap: var(--space-lg); }
   .disco { justify-self: center; }
   .recado .msg { font-size: var(--text-md); }
   .criterio .container { gap: 0; }
   .criterio blockquote { padding-block: var(--space-2xl) var(--space-xl); }
   .criterio img { width: calc(100% + 2 * var(--gutter)); margin-left: var(--bleed); }
-  .servicos, .lugar, .falas .container { gap: var(--space-xl); }
-  .servicos img { order: 1; }
+  .lugar, .falas .container { gap: var(--space-xl); }
   .fim .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .fim .fone { width: min(66vw, 25rem); }
 }
