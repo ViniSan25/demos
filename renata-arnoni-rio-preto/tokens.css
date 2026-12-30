@@ -1,7 +1,7 @@
 :root {
-  --color-paper: oklch(98.5% 0.002 250); --color-paper-2: oklch(93% 0.006 250); --color-ink: oklch(25% 0.012 262); --color-muted: oklch(44% 0.012 262);
-  --color-accent: oklch(49% 0.196 22); --color-accent-2: oklch(41% 0.168 22); --color-accent-ink: oklch(98.5% 0.002 250); --color-focus: oklch(25% 0.012 262);
-  --color-notice: oklch(25% 0.012 262); --color-notice-ink: oklch(98.5% 0.002 250); --color-metal: oklch(74% 0.006 250);
+  --color-paper: oklch(99.4% 0.002 90); --color-paper-2: oklch(97% 0.01 88); --color-ink: oklch(31% 0.03 55); --color-muted: oklch(46% 0.032 62);
+  --color-accent: oklch(80% 0.073 83); --color-accent-2: oklch(75% 0.08 81); --color-accent-ink: oklch(31% 0.03 55); --color-focus: oklch(31% 0.03 55);
+  --color-notice: oklch(97% 0.01 88); --color-notice-ink: oklch(31% 0.03 55); --color-soft: oklch(92% 0.032 86); --color-deep: oklch(50% 0.08 74); --color-metal: oklch(64% 0.075 78);
   --font-display: "Familjen Grotesk", sans-serif; --font-body: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.035em;
   --text-display: clamp(2.35rem, 12vw, 4.75rem); --text-display-l: clamp(2.4rem, min(5.7vw, 12.5svh), 5.4rem); --text-section: clamp(2rem, 3.6vw + 0.8rem, 4.25rem);
   --radius-btn: 999px; --radius-field: 4px;
