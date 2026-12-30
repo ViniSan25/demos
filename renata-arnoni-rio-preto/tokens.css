@@ -1,0 +1,13 @@
+:root {
+  --color-paper: oklch(98.5% 0.002 250); --color-paper-2: oklch(93% 0.006 250); --color-ink: oklch(25% 0.012 262); --color-muted: oklch(44% 0.012 262);
+  --color-accent: oklch(49% 0.196 22); --color-accent-2: oklch(41% 0.168 22); --color-accent-ink: oklch(98.5% 0.002 250); --color-focus: oklch(25% 0.012 262);
+  --color-notice: oklch(25% 0.012 262); --color-notice-ink: oklch(98.5% 0.002 250); --color-metal: oklch(74% 0.006 250);
+  --font-display: "Familjen Grotesk", sans-serif; --font-body: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.035em;
+  --text-display: clamp(2.35rem, 12vw, 4.75rem); --text-display-l: clamp(2.4rem, min(5.7vw, 12.5svh), 5.4rem); --text-section: clamp(2rem, 3.6vw + 0.8rem, 4.25rem);
+  --radius-btn: 999px; --radius-field: 4px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
