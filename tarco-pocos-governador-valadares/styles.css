@@ -111,3 +111,4 @@ footer { padding-block: var(--space-lg); background: var(--color-ink); color: va
   address { padding-right: 68px; }
   .fresta { width: 56px; }
 }
+@media (min-width: 40.01rem) and (max-width: 60rem) { .hero-foto { height: min(32svh, 34rem); } }
