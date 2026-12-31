@@ -1,0 +1,15 @@
+:root {
+  --color-paper: oklch(97% 0.012 240); --color-ink: oklch(21% 0.03 45); --color-muted: oklch(38% 0.04 45);
+  --color-accent: oklch(47% 0.19 27); --color-accent-2: oklch(40% 0.17 27); --color-accent-ink: oklch(98% 0.01 60); --color-focus: oklch(21% 0.03 45);
+  --color-notice: oklch(21% 0.03 45); --color-notice-ink: oklch(97% 0.012 240);
+  --color-maquina: oklch(81% 0.165 80); --color-maquina-2: oklch(88% 0.15 88); --color-ceu: oklch(74% 0.095 250); --color-terra: oklch(55% 0.115 48); --color-fundo: oklch(31% 0.055 42);
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; --font-body: "Sofia Sans", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.015em;
+  --text-display: clamp(3rem, 17vw, 8.5rem); --text-display-l: clamp(4.5rem, min(8.8vw, 18svh), 8.5rem); --text-section: clamp(2.9rem, 4.6vw + 1rem, 5.5rem);
+  --text-fone: clamp(3rem, 12.4vw, 10.5rem); --text-maquinas: clamp(3.4rem, 7.4vw, 7.5rem); --haste: 34px;
+  --radius-btn: 4px; --radius-field: 4px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.1875rem; --text-lead: clamp(1.25rem, 0.5vw + 1.1rem, 1.625rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
