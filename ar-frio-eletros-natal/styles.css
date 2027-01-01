@@ -11,6 +11,9 @@ h1, h2 { font-weight: 800; letter-spacing: var(--tracking-display); line-height:
 .l { fill: var(--color-paper); transform-box: fill-box; transform-origin: 50% 0; }
 .l2 { --n: 1; } .l3 { --n: 2; } .l4 { --n: 3; } .l5 { --n: 4; } .l6 { --n: 5; }
 
+.placa { font: 800 62px/1 var(--font-display); fill: var(--color-ink); letter-spacing: 0.02em; }
+.eletros { font: 800 168px/1 var(--font-display); fill: var(--color-paper); }
+
 .hero { background: var(--color-quente); overflow: clip; }
 .hero-grade { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca sopro" "fala sopro"; grid-template-rows: auto 1fr; column-gap: var(--space-2xl); max-width: 1640px; margin-inline: auto; padding: var(--space-xl) var(--gutter) 0; }
 .marca { grid-area: marca; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-lead); }
@@ -60,7 +63,6 @@ legend { padding: 0; }
 h2 { font-size: var(--text-section); }
 .lista { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-lg); margin-top: var(--space-lg); }
 .lista label { display: flex; align-items: center; min-height: 60px; padding: var(--space-xs) var(--space-md); border-bottom: 2px solid var(--color-ink); font: 800 var(--text-opcao)/1 var(--font-display); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.lista label:last-child { grid-column: 1 / -1; }
 .lista label:hover { background: var(--color-corpo); }
 .lista label:active { background: var(--color-frio); }
 .lista .opt:checked + label { background: var(--color-accent); color: var(--color-accent-ink); }
