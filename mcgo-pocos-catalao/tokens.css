@@ -1,0 +1,14 @@
+:root {
+  --color-paper: oklch(99% 0.004 250); --color-ink: oklch(25% 0.075 266); --color-muted: oklch(41% 0.07 262);
+  --color-accent: oklch(33% 0.13 266); --color-accent-2: oklch(26% 0.11 266); --color-accent-ink: oklch(99% 0.004 250); --color-focus: oklch(25% 0.075 266);
+  --color-notice: oklch(25% 0.075 266); --color-notice-ink: oklch(99% 0.004 250);
+  --color-folheto: oklch(72% 0.088 252); --color-claro: oklch(91% 0.035 250); --color-fundo: oklch(33% 0.13 266); --color-tijolo: oklch(84% 0.068 48); --color-agua: oklch(58% 0.15 250); --color-folha: oklch(52% 0.12 150); --color-crista: oklch(56% 0.18 28);
+  --font-display: "M PLUS Rounded 1c", "Arial Rounded MT Bold", sans-serif; --font-body: "M PLUS Rounded 1c", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.03em;
+  --text-display: clamp(2.15rem, 11vw, 4.5rem); --text-display-l: clamp(3.2rem, min(6.4vw, 12svh), 6.6rem); --text-section: clamp(1.9rem, 3.2vw + 0.9rem, 4rem); --text-fone: clamp(2.1rem, min(9.6vw, 6vw + 0.9rem), 5.4rem);
+  --radius-btn: 26px; --radius-field: 18px; --teto: clamp(56px, 10vw, 168px);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 1rem; --text-md: 1.1875rem; --text-lead: clamp(1.25rem, 0.5vw + 1.05rem, 1.6rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
