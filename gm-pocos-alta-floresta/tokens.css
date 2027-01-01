@@ -1,0 +1,15 @@
+:root {
+  --color-paper: oklch(99% 0.003 240); --color-ink: oklch(0% 0 0); --color-muted: oklch(42% 0.02 245);
+  --color-accent: oklch(73% 0.155 237); --color-accent-2: oklch(82% 0.12 230); --color-accent-ink: oklch(0% 0 0); --color-focus: oklch(50% 0.17 250);
+  --color-notice: oklch(91% 0.008 240); --color-notice-ink: oklch(15% 0.01 240);
+  --color-prata: oklch(91% 0.008 240); --color-prata-2: oklch(78% 0.01 240); --color-prata-3: oklch(60% 0.012 240); --color-prata-4: oklch(38% 0.012 240);
+  --color-azul: oklch(73% 0.155 237); --color-placa: oklch(45% 0.16 252); --color-preto: oklch(0% 0 0); --color-branco: oklch(99% 0.003 240);
+  --font-display: "Urbanist", sans-serif; --font-body: "Urbanist", ui-sans-serif, system-ui, sans-serif; --tracking-display: -0.03em;
+  --text-display: clamp(2.35rem, 12vw, 4.75rem); --text-display-l: clamp(2.9rem, min(6.2vw, 13svh), 6.25rem); --text-section: clamp(2.1rem, 3.4vw + 0.9rem, 4.25rem);
+  --radius-btn: 999px; --radius-field: 18px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 1rem; --text-md: 1.1875rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1400px; --gutter: 64px; --gap-columns: 40px; --section-gap: 128px; --z-toast: 500;
+  --bleed: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
+}
