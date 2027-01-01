@@ -100,6 +100,9 @@
   // ?parc=4 mostra outro limite sem juros (o limite real é o do painel da InfinitePay); ?parc=1 = à vista
   const pq = parseInt(q.get("parc"), 10);
   const SEM_JUROS_ATE = pq >= 1 && pq <= 4 ? pq : SEM_JUROS_PADRAO;
+  // ?base=418.46 = valor lançado no checkout quando os juros do cartão já entram no total combinado (valor). Só diminui, nunca aumenta.
+  const bq = Number((q.get("base") || "").replace(",", "."));
+  const base = bq >= valor * 0.85 && bq <= valor ? bq : valor, AJUSTE = base !== valor;
   const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   // Voltando do checkout depois de pagar
@@ -129,7 +132,7 @@
     document.getElementById("zap").href = "https://wa.me/5518976021711?text=" +
       encodeURIComponent("Oi, Vinicius! Tenho uma dúvida sobre o pagamento: " + desc);
     document.getElementById("total").textContent = brl(valor);
-    document.getElementById("parc").textContent = SEM_JUROS_ATE > 1
+    document.getElementById("parc").textContent = AJUSTE ? "3x de " + brl(valor / 3) + " no cartão" : SEM_JUROS_ATE > 1
       ? "ou " + SEM_JUROS_ATE + "x de " + brl(valor / SEM_JUROS_ATE) + " sem juros"
       : (pq === 1 ? "à vista" : "parcele em até 12x no cartão");
   }
@@ -156,7 +159,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           handle: HANDLE,
-          items: [{ quantity: 1, price: Math.round(valor * 100), description: desc }],
+          items: [{ quantity: 1, price: Math.round(base * 100), description: desc }],
           redirect_url: location.origin + location.pathname,
           ...cliente()
         })
